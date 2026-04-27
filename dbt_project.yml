@@ -1,0 +1,38 @@
+name: "dbt_project_customer"
+version: "1.0.0"
+profile: "dbt_project_customer"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_project_customer:
+
+    customers_stg:
+      +schema: L2_PROCESSING
+
+    orders_stg:
+      +schema: L2_PROCESSING
+
+    orderitems_stg:
+      +schema: L2_PROCESSING
+
+    customerrevenue:
+      +schema: L3_CONSUMPTION
+      +materialized: table
+
+    orders_fact:
+      +schema: L2_PROCESSING
+      +materialized: table
+
+    customerorder:
+      +schema: L3_CONSUMPTION
+      +materialized: table

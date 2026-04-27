@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: landing
+    database: SLEEKMART_OMS
+    schema: L1_LANDING # OR PUBLIC (must match Snowflake)
+    tables:
+      - name: customers
+      - name: orders
+      - name: orderitems
